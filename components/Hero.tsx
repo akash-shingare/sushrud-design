@@ -3,12 +3,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  MoveUpRight,
-  Plus,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 
 const projects = [
   {
@@ -60,19 +55,21 @@ export default function Hero() {
     <section
       id="home"
       className="
-        relative isolate min-h-screen w-full
-        overflow-hidden bg-[#171815]
+        relative isolate w-full overflow-hidden
+        bg-[#171815] text-white
+        min-h-[700px]
+        lg:min-h-[760px]
       "
     >
-      {/* BACKGROUND IMAGES */}
+      {/* BACKGROUND IMAGE */}
       <div className="absolute inset-0 -z-20">
         <AnimatePresence mode="sync">
           <motion.div
             key={project.image}
-            initial={{ opacity: 0, scale: 1.06 }}
+            initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.1, ease: "easeInOut" }}
+            transition={{ duration: 1, ease: "easeInOut" }}
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: `url(${project.image})`,
@@ -81,41 +78,46 @@ export default function Hero() {
         </AnimatePresence>
       </div>
 
-      {/* IMAGE OVERLAY */}
+      {/* BACKGROUND OVERLAYS */}
       <div className="
         absolute inset-0 -z-10
         bg-gradient-to-r
-        from-black/75 via-black/35 to-black/10
+        from-black/80 via-black/45 to-black/15
       " />
 
       <div className="
         absolute inset-0 -z-10
         bg-gradient-to-t
-        from-black/65 via-transparent to-black/20
+        from-black/75 via-transparent to-black/30
       " />
 
-      {/* SUBTLE IMAGE GRAIN */}
       <div className="
         pointer-events-none absolute inset-0 -z-10
-        bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.22)_100%)]
+        bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.25)_100%)]
       " />
 
-      {/* HERO CONTENT */}
+      {/* MAIN CONTENT */}
       <div className="
-        relative mx-auto flex min-h-screen
-        max-w-[1500px] flex-col justify-center
-        px-5 pb-24 pt-32
-        sm:px-10 lg:px-16
+        relative mx-auto flex w-full max-w-[1440px]
+        flex-col justify-center
+        px-5 pt-28 pb-36
+        sm:px-8 sm:pt-32
+        lg:min-h-[760px]
+        lg:px-14 lg:py-28
+        xl:px-20
       ">
 
-        <div className="flex items-center gap-3">
-          {/* LEFT PROJECT SELECTOR */}
+        <div className="
+          flex w-full items-center gap-5
+          lg:gap-7
+        ">
+
+          {/* DESKTOP PROJECT SELECTOR */}
           <div className="
             hidden shrink-0 flex-col items-center gap-3
-            rounded-full border border-white/[0.15]
+            rounded-full border border-white/15
             bg-white/[0.07] p-2
-            backdrop-blur-2xl
-            shadow-[0_8px_35px_rgba(0,0,0,0.2)]
+            shadow-xl backdrop-blur-2xl
             sm:flex
           ">
             {projects.map((item, index) => (
@@ -125,14 +127,13 @@ export default function Hero() {
                 aria-label={`View project ${item.id}`}
                 aria-pressed={active === index}
                 className={`
-                  relative flex h-11 w-11
-                  items-center justify-center
-                  rounded-full text-[11px]
-                  font-medium transition-all duration-500
+                  flex h-10 w-10 items-center justify-center
+                  rounded-full text-[11px] font-medium
+                  transition-all duration-300
                   ${
                     active === index
                       ? "bg-white text-[#252720]"
-                      : "text-white/60 hover:bg-white/10 hover:text-white"
+                      : "text-white/60 hover:bg-white/15 hover:text-white"
                   }
                 `}
               >
@@ -140,78 +141,79 @@ export default function Hero() {
               </button>
             ))}
 
-            <div className="
-              my-1 h-5 w-px bg-white/20
-            " />
+            <div className="my-1 h-5 w-px bg-white/20" />
 
             <span className="
-              pb-1 text-[8px] tracking-widest
-              text-white/50 [writing-mode:vertical-rl]
+              pb-1 text-[8px] tracking-[0.2em]
+              text-white/50 [writing-mode:sideways-lr]
             ">
               EXPLORE
             </span>
           </div>
 
-          {/* MAIN GLASS CONTENT CARD */}
+          {/* GLASS CONTENT CARD */}
           <div className="
-            relative w-full max-w-[620px]
-            overflow-hidden rounded-[28px]
-            border border-white/[0.16]
-            bg-black/25
-            p-6
-            backdrop-blur-xl
-            backdrop-saturate-150
-            shadow-[0_20px_80px_rgba(0,0,0,0.25)]
-            sm:p-9 lg:p-11
+            relative w-full max-w-[590px]
+            overflow-hidden rounded-[24px]
+            border border-white/20
+            bg-black/30 p-5
+            shadow-[0_20px_80px_rgba(0,0,0,0.3)]
+            backdrop-blur-xl backdrop-saturate-150
+            sm:rounded-[28px] sm:p-8
+            lg:p-9
+            xl:p-10
           ">
 
             {/* TOP REFLECTION */}
             <div className="
               pointer-events-none absolute inset-x-0 top-0
               h-px bg-gradient-to-r
-              from-transparent via-white/35 to-transparent
+              from-transparent via-white/40 to-transparent
             " />
 
             {/* AMBIENT GLOW */}
             <div className="
               pointer-events-none absolute -left-20 -top-20
-              h-52 w-52 rounded-full
-              bg-[#00A67E]/[0.08] blur-3xl
+              h-48 w-48 rounded-full
+              bg-[#00A67E]/10 blur-3xl
             " />
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
                 className="relative"
               >
 
                 {/* CATEGORY */}
                 <div className="
-                  mb-8 flex flex-wrap items-center gap-3
+                  mb-6 flex flex-wrap items-center gap-2.5
+                  sm:mb-7
                 ">
                   <span className="
-                    h-1.5 w-1.5 rounded-full
+                    h-1.5 w-1.5 shrink-0 rounded-full
                     bg-[#00A67E]
                     shadow-[0_0_12px_#00A67E]
                   " />
 
                   <span className="
-                    text-[10px] font-medium
-                    tracking-[0.22em] text-white/70
+                    text-[9px] font-medium
+                    tracking-[0.18em] text-white/75
+                    sm:text-[10px]
                   ">
                     {project.category}
                   </span>
 
                   <span className="
                     ml-auto rounded-full
-                    border border-white/15
-                    px-3 py-1.5
-                    text-[9px] tracking-wider
-                    text-white/60
+                    border border-white/20
+                    px-2.5 py-1
+                    text-[8px] tracking-wider
+                    text-white/65
+                    sm:text-[9px]
                   ">
                     {project.tag}
                   </span>
@@ -219,73 +221,82 @@ export default function Hero() {
 
                 {/* HEADING */}
                 <h1 className="
-                  whitespace-pre-line
-                  font-serif text-[clamp(42px,6vw,76px)]
-                  font-normal leading-[1.04]
-                  tracking-[-0.045em]
-                  text-white
+                  whitespace-pre-line font-serif
+                  text-[clamp(38px,5.5vw,68px)]
+                  font-normal leading-[1.06]
+                  tracking-[-0.045em] text-white
                 ">
                   {project.title}
                 </h1>
 
                 {/* DESCRIPTION */}
                 <p className="
-                  mt-6 max-w-[450px]
-                  text-[13px] leading-[1.9]
-                  text-white/65 sm:text-[14px]
+                  mt-5 max-w-[430px]
+                  text-[12px] leading-[1.85]
+                  text-white/70
+                  sm:mt-6 sm:text-[13px]
                 ">
                   {project.description}
                 </p>
 
-                {/* PROJECT INFORMATION */}
+                {/* PROJECT DETAILS */}
                 <div className="
-                  mt-8 grid grid-cols-3
-                  border-y border-white/[0.15]
-                  py-5
+                  mt-6 grid grid-cols-3
+                  border-y border-white/15
+                  py-4 sm:mt-7 sm:py-5
                 ">
-                  <div>
+                  <div className="min-w-0 pr-2">
                     <p className="
-                      text-[8px] tracking-[0.17em]
-                      text-white/40
+                      text-[8px] tracking-[0.14em]
+                      text-white/45
                     ">
                       LOCATION
                     </p>
+
                     <p className="
-                      mt-2 text-[10px] font-medium
+                      mt-2 break-words
+                      text-[9px] font-medium
                       tracking-wide text-white/90
+                      sm:text-[10px]
                     ">
                       {project.location}
                     </p>
                   </div>
 
                   <div className="
-                    border-x border-white/[0.12]
-                    px-3 sm:px-5
+                    min-w-0 border-x border-white/15
+                    px-2 sm:px-4
                   ">
                     <p className="
-                      text-[8px] tracking-[0.17em]
-                      text-white/40
+                      text-[8px] tracking-[0.14em]
+                      text-white/45
                     ">
                       TIMELINE
                     </p>
+
                     <p className="
-                      mt-2 text-[10px] font-medium
+                      mt-2 break-words
+                      text-[9px] font-medium
                       tracking-wide text-white/90
+                      sm:text-[10px]
                     ">
                       {project.year}
                     </p>
                   </div>
 
-                  <div className="pl-3 sm:pl-5">
+                  <div className="min-w-0 pl-2 sm:pl-4">
                     <p className="
-                      text-[8px] tracking-[0.17em]
-                      text-white/40
+                      text-[8px] tracking-[0.14em]
+                      text-white/45
                     ">
                       AREA
                     </p>
+
                     <p className="
-                      mt-2 text-[10px] font-medium
+                      mt-2 break-words
+                      text-[9px] font-medium
                       tracking-wide text-white/90
+                      sm:text-[10px]
                     ">
                       {project.area}
                     </p>
@@ -294,18 +305,22 @@ export default function Hero() {
 
                 {/* ACTION BUTTONS */}
                 <div className="
-                  mt-8 flex flex-wrap items-center gap-3
+                  mt-6 flex flex-wrap items-center gap-3
+                  sm:mt-7
                 ">
                   <a
                     href="#contact"
                     className="
-                      group flex items-center gap-3
+                      group inline-flex items-center
+                      justify-center gap-2.5
                       rounded-full bg-white
-                      px-5 py-3.5
-                      text-[11px] font-semibold
+                      px-4 py-3
+                      text-[10px] font-semibold
                       text-[#252720]
                       transition-all duration-300
+                      hover:-translate-y-0.5
                       hover:bg-[#00A67E] hover:text-white
+                      sm:px-5 sm:text-[11px]
                     "
                   >
                     Book a Consultation
@@ -323,15 +338,18 @@ export default function Hero() {
                   <a
                     href="#contact"
                     className="
-                      group flex items-center gap-3
-                      rounded-full border border-white/20
+                      group inline-flex items-center
+                      justify-center gap-2.5
+                      rounded-full border border-white/25
                       bg-white/[0.06]
-                      px-5 py-3.5
-                      text-[11px] font-medium
+                      px-4 py-3
+                      text-[10px] font-medium
                       text-white backdrop-blur-md
                       transition-all duration-300
-                      hover:border-white/40
+                      hover:-translate-y-0.5
+                      hover:border-white/50
                       hover:bg-white/15
+                      sm:px-5 sm:text-[11px]
                     "
                   >
                     Start a Project
@@ -346,51 +364,24 @@ export default function Hero() {
                     />
                   </a>
                 </div>
+
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        {/* BOTTOM HERO FOOTER */}
-        <div className="
-          absolute bottom-8 left-5 right-5
-          flex items-end justify-between
-          sm:left-10 sm:right-10 lg:left-16 lg:right-16
-        ">
-          <div className="flex flex-col gap-1">
-            <span className="
-              text-[9px] tracking-[0.2em]
-              text-white/45
-            ">
-              SUSHRUD ARCHITECTURE STUDIO
-            </span>
-            <span className="
-              text-[10px] text-white/75
-            ">
-              Designing with purpose. Building with meaning.
-            </span>
-          </div>
-
-          <div className="
-            hidden items-center gap-3 sm:flex
-          ">
-            <span className="
-              text-[9px] tracking-widest text-white/50
-            ">
-              SCROLL TO EXPLORE
-            </span>
-            <ArrowRight
-              size={14}
-              className="text-white/60"
-            />
-          </div>
-        </div>
-
         {/* MOBILE PROJECT SELECTOR */}
         <div className="
-          absolute bottom-[100px] left-5
-          flex gap-2 sm:hidden
+          mt-5 flex items-center gap-2
+          sm:hidden
         ">
+          <span className="
+            mr-2 text-[8px] tracking-[0.2em]
+            text-white/50
+          ">
+            EXPLORE
+          </span>
+
           {projects.map((item, index) => (
             <button
               key={item.id}
@@ -398,18 +389,61 @@ export default function Hero() {
               aria-label={`View project ${item.id}`}
               aria-pressed={active === index}
               className={`
-                rounded-full border px-4 py-2
-                text-[10px] transition-all duration-300
+                flex h-9 w-9 items-center justify-center
+                rounded-full border text-[10px]
+                transition-all duration-300
                 ${
                   active === index
                     ? "border-white bg-white text-black"
-                    : "border-white/20 bg-black/20 text-white"
+                    : "border-white/25 bg-black/20 text-white"
                 }
               `}
             >
               {item.id}
             </button>
           ))}
+        </div>
+
+        {/* BOTTOM FOOTER */}
+        <div className="
+          absolute bottom-6 left-5 right-5
+          flex items-end justify-between
+          sm:bottom-7 sm:left-8 sm:right-8
+          lg:left-14 lg:right-14
+          xl:left-20 xl:right-20
+        ">
+          <div className="flex flex-col gap-1">
+            <span className="
+              text-[8px] tracking-[0.18em]
+              text-white/50 sm:text-[9px]
+            ">
+              SUSHRUD ARCHITECTURE STUDIO
+            </span>
+
+            <span className="
+              text-[9px] text-white/75
+              sm:text-[10px]
+            ">
+              Designing with purpose. Building with meaning.
+            </span>
+          </div>
+
+          <div className="
+            hidden items-center gap-2
+            sm:flex
+          ">
+            <span className="
+              text-[9px] tracking-widest
+              text-white/50
+            ">
+              SCROLL TO EXPLORE
+            </span>
+
+            <ArrowRight
+              size={14}
+              className="text-white/60"
+            />
+          </div>
         </div>
 
       </div>
