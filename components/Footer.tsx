@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -11,10 +12,10 @@ import {
 } from "lucide-react";
 
 import {
-    FaInstagram,
+  FaInstagram,
   FaLinkedin,
   FaFacebook,
-}from "react-icons/fa";
+} from "react-icons/fa";
 
 const footerLinks = {
   explore: [
@@ -34,6 +35,13 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  // Hydration-safe copyright year
+  const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer
       id="contact"
@@ -64,7 +72,9 @@ export default function Footer() {
               <h2 className="font-serif text-5xl leading-tight sm:text-6xl lg:text-7xl">
                 Let&apos;s Build
                 <br />
-                <span className="text-[#b99a73]">Something Timeless.</span>
+                <span className="text-[#b99a73]">
+                  Something Timeless.
+                </span>
               </h2>
             </div>
 
@@ -201,7 +211,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col justify-between gap-5 border-t border-white/15 py-7 sm:flex-row sm:items-center">
           <p className="text-[10px] tracking-wide text-white/35">
-            © {new Date().getFullYear()} Sushrud Architecture Studio.
+            © {year} Sushrud Architecture Studio.
             All rights reserved.
           </p>
 

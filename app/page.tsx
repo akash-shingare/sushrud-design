@@ -1,21 +1,17 @@
-import Hero from "@/components/Hero"
-import Navbar from "@/components/Navbar"
-import StudioStats from "@/components/StudioStats"
-import ServicesSection from "@/components/ServicesSection"
-import WhyChooseUs from "@/components/WhyChooseUs"
-import Testimonials from "@/components/Testimonials"
-import Footer from  "@/components/Footer"
+import Hero from "@/components/home/Hero"
+import StudioStats from "@/components/home/StudioStats"
+import ServicesSection from "@/components/home/ServicesSection"
+import WhyChooseUs from "@/components/home/WhyChooseUs"
+import Testimonials from "@/components/home/Testimonials"
 
 export default function Home(){
   return(
     <>
-    <Navbar/>
     <Hero/>
     <StudioStats/>
     <ServicesSection/>
     <WhyChooseUs/>
     <Testimonials/>
-    <Footer/>
     </>
   )
 }
