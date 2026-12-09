@@ -25,14 +25,14 @@ const stats = [
     icon: Star,
   },
   {
-    value: 600,
+    value: 300,
     suffix: "+",
     label: "Accomplished Projects",
     description: "Spaces brought to life",
     icon: Building2,
   },
   {
-    value: 42,
+    value: 15,
     suffix: "",
     label: "Years of Experience",
     description: "A legacy of design",
