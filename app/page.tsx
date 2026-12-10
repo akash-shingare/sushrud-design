@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import Hero from "@/components/home/Hero";
@@ -9,14 +10,14 @@ import Testimonials from "@/components/home/Testimonials";
 export const metadata: Metadata = {
   title: "Architecture & Interior Design",
   description:
-    "Sushrud Architecture Studio creates thoughtful architectural spaces and timeless interiors through purposeful design, creative planning, and a considered approach to every project.",
+    "Sushrud Design creates thoughtful architectural spaces and timeless interiors through purposeful design, creative planning, and a considered approach to every project.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Architecture & Interior Design | Sushrud Architecture Studio",
+    title: "Architecture & Interior Design | Sushrud Design",
     description:
-      "Explore thoughtful architecture and interior design by Sushrud Architecture Studio.",
+      "Explore thoughtful architecture and interior design by Sushrud Design.",
     url: "/",
     type: "website",
   },

@@ -21,21 +21,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Sushrud Architecture Studio | Architecture & Design",
-    template: "%s | Sushrud Architecture Studio",
+    default: "Sushrud Design | Architecture & Interior Design",
+    template: "%s | Sushrud Design",
   },
 
   description:
-    "Sushrud Architecture Studio creates thoughtful architectural spaces and timeless interiors through purposeful design. Explore our architecture, design and project consultancy services.",
+    "Sushrud Design creates thoughtful architectural spaces and timeless interiors through purposeful design. Explore our architecture, interior design and project consultancy services.",
 
-  applicationName: "Sushrud Architecture Studio",
+  applicationName: "Sushrud Design",
 
   alternates: {
     canonical: "/",
   },
 
   keywords: [
-    "Sushrud Architecture Studio",
+    "Sushrud Design",
     "architecture studio",
     "architects in Mumbai",
     "architecture firm in Mumbai",
@@ -46,38 +46,33 @@ export const metadata: Metadata = {
     "architecture and interiors",
   ],
 
-  authors: [
-    {
-      name: "Sushrud Architecture Studio",
-    },
-  ],
-
-  creator: "Sushrud Architecture Studio",
-  publisher: "Sushrud Architecture Studio",
+  authors: [{ name: "Sushrud Design" }],
+  creator: "Sushrud Design",
+  publisher: "Sushrud Design",
 
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Sushrud Architecture Studio",
-    title: "Sushrud Architecture Studio | Architecture & Design",
+    siteName: "Sushrud Design",
+    title: "Sushrud Design | Architecture & Interior Design",
     description:
-      "Discover thoughtful architectural spaces, timeless interiors and design consultancy by Sushrud Architecture Studio.",
+      "Discover thoughtful architectural spaces, timeless interiors and design consultancy by Sushrud Design.",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Sushrud Architecture Studio - Architecture and Design",
+        alt: "Sushrud Design - Architecture and Interior Design",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Sushrud Architecture Studio | Architecture & Design",
+    title: "Sushrud Design | Architecture & Interior Design",
     description:
-      "Thoughtful architecture, timeless interiors and purposeful design by Sushrud Architecture Studio.",
+      "Thoughtful architecture, timeless interiors and purposeful design by Sushrud Design.",
     images: ["/images/og-image.jpg"],
   },
 
@@ -108,9 +103,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <Navbar />
-
         {children}
-
         <Footer />
       </body>
     </html>
