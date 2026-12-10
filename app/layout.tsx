@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       "Discover thoughtful architectural spaces, timeless interiors and design consultancy by Sushrud Design.",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "/images/og-image.png",
         width: 1200,
         height: 630,
         alt: "Sushrud Design - Architecture and Interior Design",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title: "Sushrud Design | Architecture & Interior Design",
     description:
       "Thoughtful architecture, timeless interiors and purposeful design by Sushrud Design.",
-    images: ["/images/og-image.jpg"],
+    images: ["/images/og-image.png"],
   },
 
   robots: {
