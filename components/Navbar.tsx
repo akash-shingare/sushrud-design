@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -103,68 +103,25 @@ export default function Navbar() {
             }
           `}
         >
-
           {/* BRAND LOGO */}
           <Link
             href="/"
             onClick={closeMenu}
             aria-label="Sushrud Architecture Studio home"
-            className="group flex shrink-0 items-center gap-2.5"
+            className="group flex shrink-0 items-center"
           >
             {/* LOGO MARK */}
-            <div
-              className="
-                relative flex h-10 w-10
-                shrink-0 items-center justify-center
-                overflow-hidden rounded-xl
-                bg-[#d9a66d]
-                shadow-[0_3px_12px_rgba(0,0,0,0.18)]
-                transition-all duration-500
-                group-hover:rounded-2xl
-                group-hover:bg-[#b99a73]
-                sm:h-11 sm:w-11
-              "
-            >
-              <span
-                className="
-                  relative z-10
-                  font-serif text-[27px]
-                  font-medium text-[#191a17]
-                "
-              >
-                S
-              </span>
+            <div className="relative h-10 w-44 shrink-0 sm:h-11 sm:w-48">
+              <Image
+                src="/Sushrud_Logo_Horizontal.svg"
+                alt="Sushrud Design Logo"
+                fill
+                sizes="(max-width: 640px) 176px, 192px"
+                className="object-contain object-left"
+                priority
 
-              <div
-                className="
-                  absolute inset-0
-                  bg-gradient-to-tr
-                  from-transparent via-white/10 to-white/30
-                "
+                unoptimized
               />
-            </div>
-
-            {/* BRAND NAME */}
-            <div className="flex flex-col">
-              <span
-                className="
-                  text-[14px] font-semibold
-                  leading-tight tracking-[0.15em]
-                  text-white sm:text-[16px]
-                "
-              >
-                SUSHRUD
-              </span>
-
-              <span
-                className="
-                  mt-1 text-[7px] font-medium
-                  uppercase tracking-[0.19em]
-                  text-white/45 sm:text-[8px]
-                "
-              >
-                Architecture & Design
-              </span>
             </div>
           </Link>
 

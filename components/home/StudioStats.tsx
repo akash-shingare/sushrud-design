@@ -33,7 +33,7 @@ const stats = [
   },
   {
     value: 15,
-    suffix: "",
+    suffix: "+",
     label: "Years of Experience",
     description: "A legacy of design",
     icon: HandHeart,

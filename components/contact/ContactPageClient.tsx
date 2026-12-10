@@ -45,24 +45,24 @@ const contactDetails = [
   {
     icon: MapPin,
     label: "Our Office",
-    value: "Mumbai Metropolitan Region, Maharashtra, India",
+    value: "Office F7, Palkhi Aura, Dattapada Road, Borivali East Mumbai-400066, India.",
   },
   {
     icon: Mail,
     label: "Email Address",
-    value: "your-email@example.com",
-    href: "mailto:your-email@example.com",
+    value: "sushrud_design@sushrud.in",
+    href: "mailto:sushrud_design@sushrud.in",
   },
   {
     icon: Phone,
     label: "Phone Number",
-    value: "+91 00000 00000",
-    href: "tel:+910000000000",
+    value: "+91 77100 30892",
+    href: "tel:+917710030892",
   },
   {
     icon: Clock3,
     label: "Working Hours",
-    value: "Monday – Saturday",
+    value: "Monday – Saturday 10:00 AM – 6:00 PM",
   },
 ];
 

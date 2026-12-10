@@ -1,21 +1,24 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowUp,
-  MapPin,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { ArrowUpRight, ArrowUp, MapPin, Mail, Phone } from "lucide-react";
+import { FaInstagram, FaLinkedin, FaFacebook } from "react-icons/fa";
+import Image from "next/image";
 
-import {
-  FaInstagram,
-  FaLinkedin,
-  FaFacebook,
-} from "react-icons/fa";
+// TODO: replace the placeholder phone, address and social URLs below with the real ones.
+const CONTACT = {
+  email: "sushrud_design@sushrud.in",
+  phoneHref: "tel:+9177100 30892",
+  phoneLabel: "+91 77100 30892",
+  address: "Office F7, Palkhi Aura, Dattapada Road, Borivali East Mumbai-400066, India.",
+};
+
+const socialLinks = [
+  { name: "Instagram", icon: FaInstagram, href: "https://instagram.com" },
+  { name: "LinkedIn", icon: FaLinkedin, href: "https://linkedin.com" },
+  { name: "Facebook", icon: FaFacebook, href: "https://facebook.com" },
+];
 
 const footerLinks = {
   explore: [
@@ -51,7 +54,6 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#d9903d]/10 blur-[140px]" />
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-
         {/* Main CTA */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -72,14 +74,12 @@ export default function Footer() {
               <h2 className="font-serif text-5xl leading-tight sm:text-6xl lg:text-7xl">
                 Let&apos;s Build
                 <br />
-                <span className="text-[#b99a73]">
-                  Something Timeless.
-                </span>
+                <span className="text-[#b99a73]">Something Timeless.</span>
               </h2>
             </div>
 
             <a
-              href="mailto:hello@sushrud.com"
+              href={`mailto:${CONTACT.email}`}
               className="group flex w-fit items-center gap-5 border border-white/25 px-7 py-5 text-xs uppercase tracking-[0.15em] transition-all hover:border-[#d9a66d] hover:bg-[#d9a66d] hover:text-[#191a17]"
             >
               Start a Conversation
@@ -93,42 +93,36 @@ export default function Footer() {
 
         {/* Footer Columns */}
         <div className="grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-20">
-
           {/* Brand */}
           <div>
-            <a href="#home" className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center bg-[#d9a66d] font-serif text-3xl text-[#191a17]">
-                S
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold tracking-[0.2em]">
-                  SUSHRUD
-                </p>
-                <p className="mt-1 text-[8px] tracking-[0.2em] text-white/45">
-                  ARCHITECTURE & DESIGN
-                </p>
-              </div>
-            </a>
+            {/*
+              next/image with `fill` needs a positioned parent with an explicit
+              size, otherwise it collapses to 0x0 and the logo never shows.
+            */}
+            <div className="relative h-44 w-44 sm:h-48 sm:w-48">
+              <Image
+                src="/Sushrud_Logo_Vertical.svg"
+                alt="Sushrud Design - Architectural & Interior Design"
+                fill
+                sizes="(max-width: 640px) 176px, 192px"
+                className="object-contain object-left"
+                unoptimized
+              />
+            </div>
 
             <p className="mt-7 max-w-xs text-sm leading-7 text-white/45">
-              Creating meaningful spaces through thoughtful
-              architecture, timeless design and a passion
-              for detail.
+              Creating meaningful spaces through thoughtful architecture,
+              timeless design and a passion for detail.
             </p>
 
             <div className="mt-7 flex gap-3">
-              {[
-                { icon: FaInstagram, href: "https://instagram.com" },
-                { icon: FaLinkedin, href: "https://linkedin.com" },
-                { icon: FaFacebook, href: "https://facebook.com" },
-              ].map(({ icon: Icon, href }, index) => (
+              {socialLinks.map(({ name, icon: Icon, href }) => (
                 <a
-                  key={index}
+                  key={name}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Social media link ${index + 1}`}
+                  aria-label={name}
                   className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/60 transition-all hover:border-[#d9a66d] hover:bg-[#d9a66d] hover:text-[#191a17]"
                 >
                   <Icon size={17} />
@@ -185,24 +179,24 @@ export default function Footer() {
 
             <div className="space-y-6">
               <a
-                href="mailto:hello@sushrud.com"
+                href={`mailto:${CONTACT.email}`}
                 className="flex items-start gap-4 text-sm text-white/55 transition-colors hover:text-white"
               >
                 <Mail size={17} className="mt-0.5 shrink-0 text-[#d9a66d]" />
-                hello@sushrud.com
+                {CONTACT.email}
               </a>
 
               <a
-                href="tel:+910000000000"
+                href={CONTACT.phoneHref}
                 className="flex items-start gap-4 text-sm text-white/55 transition-colors hover:text-white"
               >
                 <Phone size={17} className="mt-0.5 shrink-0 text-[#d9a66d]" />
-                +91 00000 00000
+                {CONTACT.phoneLabel}
               </a>
 
               <div className="flex items-start gap-4 text-sm leading-6 text-white/55">
                 <MapPin size={17} className="mt-0.5 shrink-0 text-[#d9a66d]" />
-                Your Studio Address, India
+                {CONTACT.address}
               </div>
             </div>
           </div>
@@ -211,35 +205,39 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col justify-between gap-5 border-t border-white/15 py-7 sm:flex-row sm:items-center">
           <p className="text-[10px] tracking-wide text-white/35">
-            © {year} Sushrud Architecture Studio.
-            All rights reserved.
+            &copy; {year} Sushrud Design OPC Pvt. Ltd. All rights reserved.
           </p>
 
           <div className="flex items-center gap-6">
+            {/* TODO: point these at real pages once they exist */}
             <a
-              href="#"
+              href="/privacy-policy"
               className="text-[10px] text-white/40 transition-colors hover:text-white"
             >
               Privacy Policy
             </a>
 
             <a
-              href="#"
+              href="/terms"
               className="text-[10px] text-white/40 transition-colors hover:text-white"
             >
-              Terms & Conditions
+              Terms &amp; Conditions
             </a>
 
             <a
               href="#home"
               aria-label="Back to top"
+              onClick={(e) => {
+                e.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+              }}
               className="flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#d9a66d] hover:bg-[#d9a66d] hover:text-[#191a17]"
             >
               <ArrowUp size={15} />
             </a>
           </div>
         </div>
-
       </div>
     </footer>
   );
