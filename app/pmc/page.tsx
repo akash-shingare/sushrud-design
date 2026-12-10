@@ -8,9 +8,19 @@ import PMCVisionValues from "@/components/pmc/PMCVisionValues";
 import PMCSectors from "@/components/pmc/PMCSectors";
 
 export const metadata: Metadata = {
-  title: "Project Management Consultancy | Sushrud Designs",
+  title: "Project Management Consultancy",
   description:
-    "Sushrud Designs provides project management consultancy for the Mumbai Metropolitan Region, bringing experience, coordination, and structured project delivery.",
+    "Sushrud Architecture Studio provides project management consultancy across the Mumbai Metropolitan Region, focusing on project coordination, planning, and structured project delivery.",
+  alternates: {
+    canonical: "/pmc",
+  },
+  openGraph: {
+    title: "Project Management Consultancy | Sushrud Architecture Studio",
+    description:
+      "Explore project management consultancy, project coordination, planning, and delivery services across the Mumbai Metropolitan Region.",
+    url: "/pmc",
+    type: "website",
+  },
 };
 
 export default function PMCPage() {
